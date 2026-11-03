@@ -4,7 +4,7 @@ import base64
 import requests
 from dotenv import load_dotenv
 
-# Load Azure credentials
+
 load_dotenv()
 
 endpoint = os.getenv("AZURE_AI_ENDPOINT", "").rstrip("/")
@@ -17,7 +17,7 @@ if not endpoint or not api_key or not deployment:
         "AZURE_AI_API_KEY, and QWEN_IMAGE_DEPLOYMENT in .env"
     )
 
-# Handle an endpoint copied with an API path already included
+
 endpoint = endpoint.removesuffix("/openai/v1/responses")
 endpoint = endpoint.removesuffix("/openai/v1")
 
