@@ -28,7 +28,7 @@ st.set_page_config(
 st.title("🖼️ AI Image Studio")
 st.write("Describe existing images or generate new ones.")
 
-# Keep the OpenAI-compatible endpoint format
+
 BASE_URL = ENDPOINT
 if BASE_URL and not BASE_URL.endswith("/openai/v1"):
     BASE_URL = BASE_URL + "/openai/v1"
@@ -50,9 +50,6 @@ describe_tab, generate_tab = st.tabs(
 )
 
 
-# --------------------------------------------------
-# TAB 1: IMAGE DESCRIPTION — existing functionality
-# --------------------------------------------------
 with describe_tab:
     st.subheader("Describe an Image")
     st.write("Upload an image to get a description from GPT-4o.")
@@ -142,9 +139,7 @@ with describe_tab:
                 st.code(str(error))
 
 
-# --------------------------------------------------
-# TAB 2: IMAGE GENERATION — new functionality
-# --------------------------------------------------
+
 with generate_tab:
     st.subheader("Generate a New Image")
     st.write("Describe the image you want the model to create.")
